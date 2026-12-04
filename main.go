@@ -3,15 +3,23 @@ package main
 import "fmt"
 
 func main() {
-	cafeName := "Starbucks"
-	price := 12
-	quantity := 2
-	tip := 1
+	numbers := []int{3, 8, 1, 9, 4, 7, 12, 2}
+	minNum := numbers[0]
+	maxNum := numbers[0]
+	sum := 0
 
-	fmt.Println("Кофейня:", cafeName)
-	fmt.Printf("Цена: %d$\n", price)
-	fmt.Printf("Количество: %dшт.\n", quantity)
-	fmt.Printf("Чаевые: %d$\n", tip)
-	fmt.Printf("Итого: %d$\n", price*quantity+tip)
-	fmt.Printf("%s: %d$\n", cafeName, price)
+	for _, n := range numbers {
+		if n < minNum {
+			minNum = n
+		}
+		if n > maxNum {
+			maxNum = n
+		}
+		sum += n
+	}
+
+	fmt.Println("Макс. число:", maxNum)
+	fmt.Println("Мин. число:", minNum)
+	fmt.Println("Сумма:", sum)
 }
+
